@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Build a maximum-coverage, count-balanced volunteer roster locally."
+    />
+    <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)" />
+    <title>Roster Fit — Fair volunteer rosters, locally</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">RF</span>
+          <span>Roster Fit</span>
+          <span class="local-pill">Local only</span>
+        </div>
+        <p class="eyebrow">Volunteer scheduling, without the spreadsheet puzzle</p>
+        <h1>Fit willing hands into the work that needs doing.</h1>
+        <p class="lede">
+          Paste shifts and availability. Roster Fit fills the most seats it can, balances
+          assignment counts, and shows every opening that still needs a person.
+        </p>
+      </header>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <div>
+            <p class="step-label">One local roster</p>
+            <h2 id="workspace-title">Shifts and volunteers</h2>
+          </div>
+          <p class="privacy-cue">
+            Your text stays in this browser. Nothing is uploaded or saved.
+          </p>
+        </div>
+
+        <form id="roster-form" novalidate>
+          <label for="roster-source">Paste your roster details</label>
+          <textarea
+            id="roster-source"
+            name="roster-source"
+            aria-describedby="format-hint fairness-note"
+            spellcheck="false"
+          >Shifts
+Food pantry AM | 2026-08-03 09:00-11:00 | 2
+Food pantry PM | 2026-08-03 11:00-13:00 | 2
+
+Volunteers
+Aisha | 2026-08-03 09:00-13:00 | 2
+Marco | 2026-08-03 09:00-11:00 | 1
+Nia | 2026-08-03 11:00-13:00 | 1</textarea
+          >
+          <div class="input-meta">
+            <p id="format-hint">
+              <strong>Format:</strong> Name | YYYY-MM-DD HH:MM-HH:MM | seats or assignment limit.
+              Separate multiple availability windows with a semicolon.
+            </p>
+            <p class="shortcut"><kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd></p>
+          </div>
+          <button class="primary-action" type="submit">
+            <span>Build fair roster</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <section id="result" class="result" aria-labelledby="result-title" hidden>
+          <div class="result-heading">
+            <div>
+              <p class="step-label">Ready for your review</p>
+              <h2 id="result-title">Proposed roster</h2>
+            </div>
+            <button id="download" class="quiet-action" type="button">Download CSV</button>
+          </div>
+          <section id="summary" class="summary" aria-label="Coverage summary"></section>
+          <div id="shifts" class="shift-grid"></div>
+          <p id="fairness-note" class="review-note">
+            “Fair” means assignment counts are balanced after filling as many seats as possible.
+            Review the roster before you share it.
+          </p>
+        </section>
+      </section>
+
+      <footer>
+        <p>Roster Fit does not contact, rank, evaluate, or store volunteers.</p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

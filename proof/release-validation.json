@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "app": "roster-fit",
+  "generated_at": "2026-07-27T18:27:13-0700",
+  "tests_passed": true,
+  "secret_scan_passed": true,
+  "license_check_passed": true,
+  "package_install_smoke_passed": true,
+  "local_workflow_proof": {
+    "status": "passed",
+    "transformation": "One local shift-and-availability text block produced an inline maximum-coverage, count-balanced roster with every open seat explicit.",
+    "download_readback": "Playwright downloaded the proposed-roster CSV and verified the expected header, assignments, open-seat rows, and coordinator-review status.",
+    "network_boundary": "Playwright observed no external network requests during the real local workflow."
+  },
+  "browser_proof": {
+    "status": "passed",
+    "test_count": 18,
+    "projects": [
+      "desktop-light",
+      "desktop-dark",
+      "tablet-light",
+      "tablet-dark",
+      "phone-light",
+      "phone-dark"
+    ],
+    "themes": ["light", "dark"],
+    "screenshots_manually_inspected": 6,
+    "accessibility": "Axe reported zero violations in every completed-result project.",
+    "responsive": "No horizontal overflow, clipping, hidden result, or redundant result-opening action was observed."
+  },
+  "validation_environment": "Local macOS Node 23.6.0 and Chromium workflow on loopback port 4187; isolated package smoke on loopback port 4188.",
+  "validation_scope": "Clean install, format, lint, strict JavaScript types, 35 unit tests, production build, source-secret scan, local-first audit, dependency-license summary, vulnerability audit, package dry run, isolated tarball install, HTTP readback, real browser workflow, CSV readback, accessibility, responsive layout, and automatic light/dark appearance.",
+  "data_integrity_classification": "Deterministic local scheduling transformation with synthetic non-sensitive fixtures and explicit coordinator review.",
+  "mock_fixture_usage": "Synthetic roster text only; no backend, provider, network mock, seeded account, credential, or production data.",
+  "production_validation_status": "not_attempted",
+  "localhost_validation_integrity": "The real production build was served locally; browser matching, inline rendering, failure recovery, keyboard submission, and CSV download executed without a backend or provider.",
+  "warning_issue_triage": "The final Playwright run passed all 18 cases. Node printed its inherited NO_COLOR/FORCE_COLOR environment warning; this is harness output, not an app warning, and it was not suppressed.",
+  "warning_suppression_status": "not_suppressed",
+  "commands": [
+    "npm ci",
+    "npm run validate",
+    "npm run test:e2e",
+    "npm audit --audit-level=high",
+    "npm pack --dry-run",
+    "npm exec --yes license-checker -- --summary --excludePrivatePackages",
+    "scoped source-secret prefix scan excluding node_modules, dist, and .git",
+    "npm pack --pack-destination /tmp/roster-fit-release.U91jSy",
+    "npm install /tmp/roster-fit-release.U91jSy/roster-fit-1.0.0.tgz --prefix /tmp/roster-fit-release.U91jSy/install",
+    "python3 -m http.server 4188 --bind 127.0.0.1 --directory /tmp/roster-fit-release.U91jSy/install/node_modules/roster-fit/dist",
+    "curl -fsSI http://127.0.0.1:4188/"
+  ],
+  "proof_boundaries": {
+    "local_product": "passed",
+    "github_publication": "pending",
+    "hosted_application": "not_attempted",
+    "production_application": "not_attempted",
+    "provider": "not_attempted",
+    "payment": "not_attempted",
+    "buyer_usage_revenue_demand": "not_established"
+  }
+}

@@ -1,0 +1,43 @@
+# Roster Fit continuation handoff
+
+## Authority
+
+- Automation: `1000-apps-lane-17-nonprofit-community-grants`
+- Claim: `20260727T174634-0700-lane17-roster-fit`
+- App: `roster-fit`
+- Branch: `main`
+- Production deadline: read from
+  `/Users/fortunevieyra/Documents/Github/ai-projects/docs/1000-apps-100-days/state/lane-17.json`
+
+## Current objective
+
+Finish the durable Lane 17 queue through local validation, public GitHub
+publication, immutable completed-app registry record, lane completion, and
+automation closeout.
+
+## Immutable product boundary
+
+Roster Fit parses one local text block, constructs a maximum-coverage
+count-balanced roster, renders it inline, and optionally downloads CSV. It
+does not recruit, contact, rank, credential, background-check, discipline,
+pay, evaluate, or retain volunteers.
+
+## Minimum interaction
+
+Focus/select plus submit is the direct path. Results render inline. No
+redundant navigation or result-opening action is allowed.
+
+## Durable next steps
+
+Use
+`/Users/fortunevieyra/Documents/Github/ai-projects/docs/1000-apps-100-days/state/lane-17-roster-fit-next-steps.json`
+and remove a step only after its stated test and validation both pass.
+
+Before each stage, read Lane 17 state. Do not start work when
+`closeout_only=true` or after `time_cap_reached`.
+
+## Proof boundaries
+
+Hosted, production, provider, payment, buyer, usage, revenue, and demand proof
+are absent. Public pain evidence qualifies only a local open-source
+experiment.

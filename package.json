@@ -1,0 +1,45 @@
+{
+  "name": "roster-fit",
+  "version": "1.0.0",
+  "description": "Build a maximum-coverage, count-balanced volunteer roster from local shift and availability text.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "docs/product",
+    "docs/roster-fit"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5177",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4187",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "typecheck": "tsc --project jsconfig.json --noEmit",
+    "test": "vitest run tests",
+    "test:component": "node -e \"console.log('Component tests are not applicable: Roster Fit is vanilla JavaScript, not React.')\"",
+    "test:e2e": "npm run build && playwright test",
+    "audit": "node scripts/audit.mjs",
+    "validate": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run audit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@biomejs/biome": "2.5.5",
+    "@playwright/test": "1.62.0",
+    "@types/node": "26.1.2",
+    "happy-dom": "20.11.1",
+    "typescript": "5.9.2",
+    "vite": "7.3.6",
+    "vitest": "3.2.7"
+  }
+}
